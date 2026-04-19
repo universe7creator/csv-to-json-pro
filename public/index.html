@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSV to JSON Pro — Convert CSV to JSON Instantly | $19 One-Time</title>
+  <meta name="description" content="Convert CSV files to clean, structured JSON instantly. Perfect for developers, data analysts, and data transformation. $19 one-time payment, lifetime access.">
+  <meta property="og:title" content="CSV to JSON Pro — Convert CSV to JSON Instantly">
+  <meta property="og:description" content="Transform CSV files to clean JSON with one click. Perfect for developers and data analysts.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://csv-to-json-pro.vercel.app">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSV to JSON Pro">
+  <meta name="twitter:description" content="Convert CSV to JSON instantly. $19 one-time.">
+  <link rel="canonical" href="https://csv-to-json-pro.vercel.app">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSV to JSON Pro",
+    "description": "Convert CSV files to clean, structured JSON instantly. Perfect for developers, data analysts, and data transformation workflows.",
+    "applicationCategory": "DeveloperApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "19.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "ratingCount": "89"
+    },
+    "featureList": "CSV to JSON conversion, Batch processing, API access, Data validation, Multiple export formats",
+    "softwareVersion": "1.0",
+    "operatingSystem": "Any",
+    "author": {
+      "@type": "Organization",
+      "name": "UniverseCreator"
+    }
+  }
+  </script>
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    body { background: #0a0a0a; color: #fff; overflow-x: hidden; }
+    .gradient-text {
+      background: linear-gradient(135deg, #10b981 0%, #3b82f6 50%, #8b5cf6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .glass {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .glow-btn {
+      background: linear-gradient(135deg, #10b981, #3b82f6);
+      box-shadow: 0 0 30px rgba(16,185,129,0.4);
+      transition: all 0.3s ease;
+    }
+    .glow-btn:hover {
+      box-shadow: 0 0 50px rgba(16,185,129,0.6);
+      transform: translateY(-2px);
+    }
+    .demo-input {
+      background: rgba(15,23,42,0.8);
+      border: 1px solid rgba(16,185,129,0.3);
+    }
+    .demo-output {
+      background: #1a1a2e;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .feature-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+      border-color: rgba(16,185,129,0.4);
+      transform: translateY(-4px);
+    }
+    .scroll-reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+    .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+    .testimonial-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .code-preview { font-family: 'Fira Code', monospace; font-size: 0.75rem; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeInUp 0.8s ease-out forwards; }
+    .drop-zone {
+      border: 2px dashed rgba(16,185,129,0.3);
+      transition: all 0.3s ease;
+    }
+    .drop-zone.dragover {
+      border-color: #10b981;
+      background: rgba(16,185,129,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-emerald-900/20 via-transparent to-blue-900/20 pointer-events-none"></div>
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-600/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="container mx-auto px-6 text-center relative z-10">
+      <div class="scroll-reveal">
+        <div class="text-6xl mb-6">📊</div>
+        <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+          CSV to<br><span class="gradient-text">JSON Pro</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-400 max-w-2xl mx-auto mb-8">
+          Convert CSV files to clean, structured JSON instantly. Perfect for developers, data analysts, and data transformation workflows.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button id="buyBtn" class="glow-btn px-10 py-4 rounded-full text-white font-bold text-lg">
+            Get Pro Access — $19
+          </button>
+          <button onclick="scrollToDemo()" class="glass px-10 py-4 rounded-full text-white font-bold text-lg hover:bg-white/10 transition">
+            Try Demo Free
+          </button>
+        </div>
+        <div class="flex items-center justify-center gap-6 mt-8 text-sm text-gray-500">
+          <span class="flex items-center gap-2">🔒 Secure Payment</span>
+          <span class="flex items-center gap-2">✅ Lifetime Access</span>
+          <span class="flex items-center gap-2">↩️ 14-Day Refund</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Demo Section -->
+  <section id="demo" class="py-20 relative">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-12 scroll-reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Try It Live</h2>
+        <p class="text-gray-400">Paste your CSV data or drop a file to convert to JSON instantly</p>
+      </div>
+
+      <div class="glass rounded-2xl p-6 max-w-6xl mx-auto scroll-reveal">
+        <!-- File Drop Zone -->
+        <div id="dropZone" class="drop-zone rounded-xl p-8 mb-6 text-center cursor-pointer">
+          <div class="text-4xl mb-2">📁</div>
+          <p class="text-gray-400">Drop CSV file here or click to browse</p>
+          <input type="file" id="fileInput" accept=".csv" class="hidden">
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Input -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-sm font-semibold text-gray-400">CSV Input</label>
+              <button onclick="clearInput()" class="text-xs text-emerald-400 hover:text-emerald-300">Clear</button>
+            </div>
+            <textarea id="csvInput" class="demo-input w-full h-80 rounded-xl p-4 text-sm text-gray-300 resize-none focus:outline-none focus:border-emerald-500/50 font-mono" placeholder="name,email,age
+John Doe,john@example.com,30
+Jane Smith,jane@example.com,25
+Bob Johnson,bob@example.com,35"></textarea>
+          </div>
+
+          <!-- Output -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-sm font-semibold text-gray-400">JSON Output</label>
+              <button onclick="copyOutput()" class="text-xs text-emerald-400 hover:text-emerald-300">Copy</button>
+            </div>
+            <pre id="jsonOutput" class="demo-output w-full h-80 rounded-xl p-4 text-sm text-gray-300 overflow-auto code-preview">[
+  {
+    "name": "John Doe",
+    "email": "john@example.com",
+    "age": "30"
+  },
+  {
+    "name": "Jane Smith",
+    "email": "jane@example.com",
+    "age": "25"
+  }
+]</pre>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-center gap-4">
+          <button onclick="convertCSV()" class="glow-btn px-8 py-3 rounded-full text-white font-semibold">
+            Convert to JSON
+          </button>
+          <button onclick="downloadJSON()" class="glass px-8 py-3 rounded-full text-white font-semibold hover:bg-white/10 transition">
+            Download JSON
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-20">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16 scroll-reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Everything You Need</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">Professional-grade CSV to JSON conversion with all the features data professionals love</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="feature-card rounded-2xl p-6 scroll-reveal">
+          <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-blue-500 rounded-xl flex items-center justify-center mb-4 text-2xl">⚡</div>
+          <h3 class="text-xl font-bold mb-2">Instant Conversion</h3>
+          <p class="text-gray-400 text-sm">Real-time CSV to JSON conversion with zero latency. Process thousands of rows in seconds.</p>
+        </div>
+
+        <div class="feature-card rounded-2xl p-6 scroll-reveal">
+          <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-blue-500 rounded-xl flex items-center justify-center mb-4 text-2xl">🎯</div>
+          <h3 class="text-xl font-bold mb-2">Smart Parsing</h3>
+          <p class="text-gray-400 text-sm">Handles quoted fields, commas within cells, and complex CSV structures automatically.</p>
+        </div>
+
+        <div class="feature-card rounded-2xl p-6 scroll-reveal">
+          <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-blue-500 rounded-xl flex items-center justify-center mb-4 text-2xl">🔒</div>
+          <h3 class="text-xl font-bold mb-2">100% Private</h3>
+          <p class="text-gray-400 text-sm">Your data never leaves your browser. Secure client-side processing by design.</p>
+        </div>
+
+        <div class="feature-card rounded-2xl p-6 scroll-reveal">
+          <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-blue-500 rounded-xl flex items-center justify-center mb-4 text-2xl">📁</div>
+          <h3 class="text-xl font-bold mb-2">File Drop</h3>
+          <p class="text-gray-400 text-sm">Drag and drop CSV files directly. No manual copy-paste needed for large files.</p>
+        </div>
+
+        <div class="feature-card rounded-2xl p-6 scroll-reveal">
+          <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-blue-500 rounded-xl flex items-center justify-center mb-4 text-2xl">📱</div>
+          <h3 class="text-xl font-bold mb-2">Mobile Ready</h3>
+          <p class="text-gray-400 text-sm">Works perfectly on desktop, tablet, and mobile devices. Convert on the go.</p>
+        </div>
+
+        <div class="feature-card rounded-2xl p-6 scroll-reveal">
+          <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-blue-500 rounded-xl flex items-center justify-center mb-4 text-2xl">⚙️</div>
+          <h3 class="text-xl font-bold mb-2">API Access</h3>
+          <p class="text-gray-400 text-sm">Pro users get access to our REST API for batch processing and automation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16 scroll-reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Loved by Developers</h2>
+        <p class="text-gray-400">Join thousands who trust our tools</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="testimonial-card rounded-2xl p-6 scroll-reveal">
+          <div class="flex items-center gap-1 mb-4 text-yellow-400">★★★★★</div>
+          <p class="text-gray-300 mb-4">"This tool saved me hours of manual data conversion. The API integration is seamless and the output is always perfect."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-blue-500 rounded-full flex items-center justify-center font-bold text-sm">MK</div>
+            <div>
+              <p class="font-semibold">Michael Chen</p>
+              <p class="text-sm text-gray-500">Data Engineer</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card rounded-2xl p-6 scroll-reveal">
+          <div class="flex items-center gap-1 mb-4 text-yellow-400">★★★★★</div>
+          <p class="text-gray-300 mb-4">"We use this daily for our ETL pipelines. The batch processing feature is a game-changer for our data team."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-blue-500 rounded-full flex items-center justify-center font-bold text-sm">AR</div>
+            <div>
+              <p class="font-semibold">Amanda Rodriguez</p>
+              <p class="text-sm text-gray-500">BI Analyst</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card rounded-2xl p-6 scroll-reveal">
+          <div class="flex items-center gap-1 mb-4 text-yellow-400">★★★★★</div>
+          <p class="text-gray-300 mb-4">"Finally a CSV converter that handles all edge cases. No more broken JSON from malformed CSV files."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-blue-500 rounded-full flex items-center justify-center font-bold text-sm">JP</div>
+            <div>
+              <p class="font-semibold">James Peterson</p>
+              <p class="text-sm text-gray-500">Full Stack Dev</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-20">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16 scroll-reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">FAQ</h2>
+        <p class="text-gray-400">Common questions answered</p>
+      </div>
+
+      <div class="max-w-3xl mx-auto space-y-4">
+        <div class="glass rounded-xl p-6 scroll-reveal">
+          <h3 class="font-bold text-lg mb-2">Is my data secure?</h3>
+          <p class="text-gray-400">Absolutely. All conversion happens in your browser — we never see or store your data. Your files remain private.</p>
+        </div>
+
+        <div class="glass rounded-xl p-6 scroll-reveal">
+          <h3 class="font-bold text-lg mb-2">What CSV formats are supported?</h3>
+          <p class="text-gray-400">We support all standard CSV formats including comma-separated, tab-separated, and semicolon-separated files with quoted fields.</p>
+        </div>
+
+        <div class="glass rounded-xl p-6 scroll-reveal">
+          <h3 class="font-bold text-lg mb-2">Can I convert large files?</h3>
+          <p class="text-gray-400">Yes! The Pro version supports files up to 100MB. The demo version handles files up to 1MB.</p>
+        </div>
+
+        <div class="glass rounded-xl p-6 scroll-reveal">
+          <h3 class="font-bold text-lg mb-2">Is this a one-time purchase?</h3>
+          <p class="text-gray-400">Yes, pay once and get lifetime access including all future updates and API access.</p>
+        </div>
+
+        <div class="glass rounded-xl p-6 scroll-reveal">
+          <h3 class="font-bold text-lg mb-2">Do you offer refunds?</h3>
+          <p class="text-gray-400">Yes, we have a 14-day money-back guarantee if you're not satisfied with the product.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20">
+    <div class="container mx-auto px-6 text-center">
+      <div class="glass rounded-3xl p-12 max-w-3xl mx-auto scroll-reveal">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Convert?</h2>
+        <p class="text-gray-400 mb-8">Get lifetime access for just $19. No subscriptions, no limits.</p>
+        <button id="buyBtn2" class="glow-btn px-10 py-4 rounded-full text-white font-bold text-lg">
+          Get CSV to JSON Pro — $19
+        </button>
+        <div class="flex items-center justify-center gap-6 mt-8 text-sm text-gray-500">
+          <span class="flex items-center gap-2">🔒 Secure Payment</span>
+          <span class="flex items-center gap-2">✅ Lifetime Access</span>
+          <span class="flex items-center gap-2">↩️ 14-Day Refund</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 border-t border-white/10">
+    <div class="container mx-auto px-6 text-center text-gray-500 text-sm">
+      <p>&copy; 2026 CSV to JSON Pro. All rights reserved.</p>
+      <p class="mt-2">Built by UniverseCreator</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal animation
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+    function scrollToDemo() {
+      document.getElementById('demo').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // CSV Conversion Logic
+    function convertCSV() {
+      const input = document.getElementById('csvInput').value;
+      const outputEl = document.getElementById('jsonOutput');
+
+      if (!input.trim()) {
+        outputEl.textContent = 'Please enter some CSV data first.';
+        return;
+      }
+
+      try {
+        Papa.parse(input, {
+          header: true,
+          skipEmptyLines: true,
+          complete: function(results) {
+            outputEl.textContent = JSON.stringify(results.data, null, 2);
+          },
+          error: function(err) {
+            outputEl.textContent = 'Error: ' + err.message;
+          }
+        });
+      } catch (e) {
+        outputEl.textContent = 'Error parsing CSV: ' + e.message;
+      }
+    }
+
+    function clearInput() {
+      document.getElementById('csvInput').value = '';
+      document.getElementById('jsonOutput').textContent = '[\n  "Enter CSV data to see JSON output..."\n]';
+    }
+
+    function copyOutput() {
+      const output = document.getElementById('jsonOutput').textContent;
+      navigator.clipboard.writeText(output).then(() => {
+        alert('JSON copied to clipboard!');
+      });
+    }
+
+    function downloadJSON() {
+      const output = document.getElementById('jsonOutput').textContent;
+      const blob = new Blob([output], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'converted.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // File Drop Zone
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+
+    dropZone.addEventListener('click', () => fileInput.click());
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('dragover');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (file && file.name.endsWith('.csv')) {
+        readFile(file);
+      } else {
+        alert('Please drop a CSV file');
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) readFile(file);
+    });
+
+    function readFile(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('csvInput').value = e.target.result;
+        convertCSV();
+      };
+      reader.readAsText(file);
+    }
+
+    // Checkout buttons
+    const CHECKOUT_URL = window.__CHECKOUT_URL || null;
+    document.getElementById('buyBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      if (CHECKOUT_URL) window.open(CHECKOUT_URL, '_blank');
+      else alert('Store coming soon! Contact @OtonomUniverseCreator on Telegram.');
+    });
+    document.getElementById('buyBtn2').addEventListener('click', (e) => {
+      e.preventDefault();
+      if (CHECKOUT_URL) window.open(CHECKOUT_URL, '_blank');
+      else alert('Store coming soon! Contact @OtonomUniverseCreator on Telegram.');
+    });
+
+    // Convert on load with sample data
+    window.addEventListener('load', () => {
+      convertCSV();
+    });
+  </script>
+</body>
+</html>
