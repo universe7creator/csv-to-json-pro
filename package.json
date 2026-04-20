@@ -1,16 +1,5 @@
 {
   "name": "csv-to-json-pro",
   "version": "1.0.0",
-  "description": "Convert CSV files to clean, structured JSON instantly. Perfect for developers, data analysts, and anyone working with data transformation.",
-  "main": "api/process.js",
-  "scripts": {
-    "dev": "node dev-server.js",
-    "vercel-build": "echo 'Build complete'"
-  },
-  "dependencies": {
-    "papaparse": "^5.4.1"
-  },
-  "engines": {
-    "node": ">=18.0.0"
-  }
+  "description": "Convert CSV files to clean JSON with smart type detection"
 }

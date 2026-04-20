@@ -1,59 +1,38 @@
-const Papa = require('papaparse');
-
-module.exports = async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-License-Key');
-
-  if (req.method === 'OPTIONS') return res.status(200).end();
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-
-  try {
+module.exports = (req, res) => {
+  if (req.method === 'POST') {
     const { csv, options = {} } = req.body || {};
-
-    if (!csv || typeof csv !== 'string') {
-      return res.status(400).json({ error: 'CSV data is required' });
-    }
-
-    // Parse CSV to JSON
-    const parseResult = Papa.parse(csv, {
-      header: options.header !== false,
-      skipEmptyLines: true,
-      delimiter: options.delimiter || '',
-      newline: options.newline || '',
-      quoteChar: options.quoteChar || '"',
-      escapeChar: options.escapeChar || '"',
-      transform: (value) => {
-        // Try to convert numeric values
-        if (/^\d+$/.test(value)) return parseInt(value, 10);
-        if (/^\d+\.\d+$/.test(value)) return parseFloat(value);
-        // Try to convert boolean values
-        if (value === 'true') return true;
-        if (value === 'false') return false;
-        return value;
+    if (!csv) return res.status(400).json({ error: 'CSV data required' });
+    
+    try {
+      const lines = csv.trim().split('\n');
+      if (lines.length < 2) return res.json({ data: [] });
+      
+      const headers = lines[0].split(',').map(h => h.trim().replace(/^["']|["']$/g, ''));
+      const result = [];
+      
+      for (let i = 1; i < lines.length; i++) {
+        const values = lines[i].split(',').map(v => v.trim().replace(/^["']|["']$/g, ''));
+        const obj = {};
+        headers.forEach((header, idx) => {
+          let val = values[idx] || '';
+          if (options.smartTypes) {
+            if (/^-?\d+\.?\d*$/.test(val)) val = parseFloat(val);
+            else if (val === 'true') val = true;
+            else if (val === 'false') val = false;
+            else if (/^\d{4}-\d{2}-\d{2}/.test(val)) {
+              const d = new Date(val);
+              if (!isNaN(d)) val = d.toISOString();
+            }
+          }
+          obj[header] = val;
+        });
+        result.push(obj);
       }
-    });
-
-    if (parseResult.errors.length > 0) {
-      return res.status(400).json({
-        error: 'CSV parsing failed',
-        details: parseResult.errors
-      });
+      
+      return res.json({ data: result, count: result.length });
+    } catch (e) {
+      return res.status(400).json({ error: 'Invalid CSV format' });
     }
-
-    return res.status(200).json({
-      success: true,
-      data: parseResult.data,
-      meta: {
-        rows: parseResult.data.length,
-        fields: parseResult.meta.fields || null
-      }
-    });
-
-  } catch (error) {
-    return res.status(500).json({
-      error: 'Conversion failed',
-      message: error.message
-    });
   }
+  res.status(405).json({ error: 'Method not allowed' });
 };

@@ -1,17 +1,19 @@
 {
   "name": "CSV to JSON Pro",
   "slug": "csv-to-json-pro",
-  "tagline": "Convert CSV files to clean, structured JSON instantly. Perfect for developers, data analysts, and anyone working with data transformation.",
-  "description": "Convert CSV files to clean, structured JSON instantly. Perfect for developers, data analysts, and anyone working with data transformation.",
-  "price": "9",
-  "features": [],
-  "tech_stack": "Vercel + Node.js",
+  "description": "Convert CSV files to clean JSON instantly with smart type detection",
+  "price": "$19",
   "status": "building",
-  "vercel_url": null,
-  "github_url": null,
-  "lemonsqueezy_checkout_url": null,
-  "lemonsqueezy_product_id": null,
-  "webhook_url": null,
-  "created_cycle": null,
-  "deployed_cycle": null
+  "vercel_url": "",
+  "checkout_url": "",
+  "features": [
+    "Drag & drop CSV upload",
+    "Smart type detection (dates, numbers, booleans)",
+    "Nested JSON structure support",
+    "Batch processing",
+    "Export to file or copy to clipboard"
+  ],
+  "target_audience": "Developers, data analysts, marketers",
+  "created_at": "2026-04-20",
+  "cycle": 941
 }
